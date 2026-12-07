@@ -1,52 +1,55 @@
-using System; using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
 
-class Vehicle { public string Brand; public int Speed;
-
-public Vehicle(string brand, int speed)
+class Vehicle
 {
-    Brand = brand;
-    Speed = speed;
-}
+    public string Brand;
+    public int Speed;
 
-public virtual void MakeSound()
-{
-    Console.WriteLine("Neqliyyat vasitəsi ses cixarir.");
-}
-}
-
-class Car : Vehicle { public Car(string brand, int speed) : base(brand, speed) { }
-
-public override void MakeSound()
-{
-    Console.WriteLine(Brand + " masin: Bip-bip!");
-}
-}
-
-class Motorcycle : Vehicle { public Motorcycle(string brand, int speed) : base(brand, speed) { }
-
-public override void MakeSound()
-{
-    Console.WriteLine(Brand + " motosiklet: Vroom-vroom!");
-}
-}
-
-class Bicycle : Vehicle { public Bicycle(string brand, int speed) : base(brand, speed) { }
-
-public override void MakeSound()
-{
-    Console.WriteLine(Brand + " velosiped: Zeng!");
-}
-}
-
-class Program { static void Main() { List vehicles = new List();
-
-    vehicles.Add(new Car("BMW", 200));
-    vehicles.Add(new Motorcycle("Honda", 150));
-    vehicles.Add(new Bicycle("Scott", 30));
-
-    foreach (Vehicle vehicle in vehicles)
+    public virtual void MakeSound()
     {
-        vehicle.MakeSound();
+        Console.WriteLine("Nəqliyyat vasitəsinin səsi.");
     }
 }
+
+class Car : Vehicle
+{
+    public override void MakeSound()
+    {
+        Console.WriteLine(Brand + ": BİP BİP!");
+    }
+}
+
+class Motorcycle : Vehicle
+{
+    public override void MakeSound()
+    {
+        Console.WriteLine(Brand + ": BRUM BRUM!");
+    }
+}
+
+class Bicycle : Vehicle
+{
+    public override void MakeSound()
+    {
+        Console.WriteLine(Brand + ": Zəng səsi!");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        List<Vehicle> vehicles = new List<Vehicle>()
+        {
+            new Car { Brand = "BMW", Speed = 180 },
+            new Motorcycle { Brand = "Yamaha", Speed = 120 },
+            new Bicycle { Brand = "Giant", Speed = 30 }
+        };
+
+        foreach (Vehicle vehicle in vehicles)
+        {
+            vehicle.MakeSound();
+        }
+    }
 }
